@@ -295,7 +295,7 @@ function generateRegistrationNumber(): string
 /**
  * UTF-8 safe string length helper (works even if mbstring is unavailable).
  */
-function strLen(string $value): int
+function portalStrLen(string $value): int
 {
     return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
 }

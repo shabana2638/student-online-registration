@@ -251,7 +251,7 @@ $data = [
 // A. Personal Information
 if ($data['full_name'] === '') {
     $errors['full_name'] = 'Full Name is required.';
-} elseif (strLen($data['full_name']) < 3 || strLen($data['full_name']) > 100) {
+} elseif (portalStrLen($data['full_name']) < 3 || portalStrLen($data['full_name']) > 100) {
     $errors['full_name'] = 'Full Name must be between 3 and 100 characters.';
 } elseif (!preg_match("/^[a-zA-Z\s.'-]+$/u", $data['full_name'])) {
     $errors['full_name'] = 'Full Name may contain only letters, spaces, periods, apostrophes, and hyphens.';
@@ -292,7 +292,7 @@ if ($data['blood_group'] !== '' && !in_array($data['blood_group'], BLOOD_GROUP_O
 // B. Contact Information
 if ($data['email'] === '') {
     $errors['email'] = 'Email Address is required.';
-} elseif (strLen($data['email']) > 120 || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+} elseif (portalStrLen($data['email']) > 120 || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
     $errors['email'] = 'Please enter a valid email address (e.g., name@example.com).';
 }
 
@@ -306,15 +306,15 @@ if ($data['mobile'] === '') {
 
 if ($data['address'] === '') {
     $errors['address'] = 'Complete Address is required.';
-} elseif (strLen($data['address']) < 10) {
+} elseif (portalStrLen($data['address']) < 10) {
     $errors['address'] = 'Please enter a complete address (at least 10 characters).';
-} elseif (strLen($data['address']) > 300) {
+} elseif (portalStrLen($data['address']) > 300) {
     $errors['address'] = 'Address must not exceed 300 characters.';
 }
 
 if ($data['city'] === '') {
     $errors['city'] = 'City is required.';
-} elseif (strLen($data['city']) < 2 || strLen($data['city']) > 80) {
+} elseif (portalStrLen($data['city']) < 2 || portalStrLen($data['city']) > 80) {
     $errors['city'] = 'City name must be between 2 and 80 characters.';
 } elseif (!preg_match("/^[a-zA-Z\s.'-]+$/u", $data['city'])) {
     $errors['city'] = 'City name may contain only letters, spaces, periods, apostrophes, and hyphens.';
@@ -337,7 +337,7 @@ if ($data['qualification'] === '' || !in_array($data['qualification'], QUALIFICA
 
 if ($data['institution'] === '') {
     $errors['institution'] = 'Institution Name is required.';
-} elseif (strLen($data['institution']) < 3 || strLen($data['institution']) > 150) {
+} elseif (portalStrLen($data['institution']) < 3 || portalStrLen($data['institution']) > 150) {
     $errors['institution'] = 'Institution Name must be between 3 and 150 characters.';
 }
 
