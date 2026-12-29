@@ -1,0 +1,29 @@
+# Git & editor files
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+
+# Docker & deployment config (must not be served inside /var/www/html)
+Dockerfile
+.dockerignore
+docker
+render.yaml
+
+# Documentation
+README.md
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Any locally uploaded images (keep uploads/.htaccess and uploads/index.html)
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# Logs & temp files
+*.log
+*.tmp
