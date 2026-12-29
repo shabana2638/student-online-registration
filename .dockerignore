@@ -5,10 +5,9 @@
 .vscode
 .idea
 
-# Docker & deployment config (must not be served inside /var/www/html)
+# Deployment config (excluded from build context; docker/ is kept for Dockerfile COPY)
 Dockerfile
 .dockerignore
-docker
 render.yaml
 
 # Documentation
